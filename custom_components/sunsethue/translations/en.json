@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SunsetHue Setup",
+        "description": "Please enter your SunsetHue API key. The integration will automatically use the latitude and longitude configured in your Home Assistant settings.",
+        "data": {
+          "api_key": "API Key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the SunsetHue API. Please check your network connection.",
+      "invalid_auth": "Invalid API Key. Please verify your SunsetHue API key.",
+      "missing_coordinates": "Home Assistant's latitude or longitude is not configured. Please configure your Home location in Home Assistant's Settings > System > General.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "SunsetHue is already configured."
+    }
+  }
+}
