@@ -34,6 +34,7 @@ SENSORS_TYPES: dict[str, dict[str, Any]] = {
         "name": "Sunrise Time",
         "device_class": SensorDeviceClass.TIMESTAMP,
         "event_type": "sunrise",
+        "icon": "mdi:weather-sunset-up",
         "value_fn": lambda data: dt_util.parse_datetime(data.get("time")) if data.get("time") else None,
         "attr_fn": lambda data: {
             "golden_hour_start": get_magic_time(data, "golden_hour", 0),
@@ -47,6 +48,7 @@ SENSORS_TYPES: dict[str, dict[str, Any]] = {
         "name": "Sunrise Quality",
         "native_unit_of_measurement": PERCENTAGE,
         "event_type": "sunrise",
+        "icon": "mdi:brightness-5",
         "value_fn": lambda data: round(data.get("quality", 0.0) * 100) if data.get("quality") is not None else None,
         "attr_fn": lambda data: {
             "quality_text": data.get("quality_text"),
@@ -56,6 +58,7 @@ SENSORS_TYPES: dict[str, dict[str, Any]] = {
         "name": "Sunrise Cloud Cover",
         "native_unit_of_measurement": PERCENTAGE,
         "event_type": "sunrise",
+        "icon": "mdi:weather-partly-cloudy",
         "value_fn": lambda data: round(data.get("cloud_cover", 0.0) * 100) if data.get("cloud_cover") is not None else None,
         "attr_fn": None,
     },
@@ -63,6 +66,7 @@ SENSORS_TYPES: dict[str, dict[str, Any]] = {
         "name": "Sunset Time",
         "device_class": SensorDeviceClass.TIMESTAMP,
         "event_type": "sunset",
+        "icon": "mdi:weather-sunset-down",
         "value_fn": lambda data: dt_util.parse_datetime(data.get("time")) if data.get("time") else None,
         "attr_fn": lambda data: {
             "golden_hour_start": get_magic_time(data, "golden_hour", 0),
@@ -76,6 +80,7 @@ SENSORS_TYPES: dict[str, dict[str, Any]] = {
         "name": "Sunset Quality",
         "native_unit_of_measurement": PERCENTAGE,
         "event_type": "sunset",
+        "icon": "mdi:brightness-4",
         "value_fn": lambda data: round(data.get("quality", 0.0) * 100) if data.get("quality") is not None else None,
         "attr_fn": lambda data: {
             "quality_text": data.get("quality_text"),
@@ -85,6 +90,7 @@ SENSORS_TYPES: dict[str, dict[str, Any]] = {
         "name": "Sunset Cloud Cover",
         "native_unit_of_measurement": PERCENTAGE,
         "event_type": "sunset",
+        "icon": "mdi:weather-partly-cloudy",
         "value_fn": lambda data: round(data.get("cloud_cover", 0.0) * 100) if data.get("cloud_cover") is not None else None,
         "attr_fn": None,
     },
@@ -105,6 +111,7 @@ async def async_setup_entry(
             name=info["name"],
             device_class=info.get("device_class"),
             native_unit_of_measurement=info.get("native_unit_of_measurement"),
+            icon=info.get("icon"),
         )
         entities.append(SunsetHueSensor(coordinator, description, info))
 
